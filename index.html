@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MS store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">MS Store</div>
+        <div class="cart-icon" id="cart-toggle">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="cart-count" id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Discover Premium Products</h1>
+            <p>Elevate your lifestyle with our exclusive collection.</p>
+        </div>
+    </header>
+
+    <main class="products-container" id="products-grid">
+        <!-- Products injected via JS -->
+    </main>
+
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-panel">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-cart" id="close-cart"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items injected via JS -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total</span>
+                    <span id="cart-total-price">₹0.00</span>
+                </div>
+
+                <div class="checkout-form">
+                    <h3>Billing Details</h3>
+                    <input type="text" id="cust-name" placeholder="Full Name" required>
+                    <input type="text" id="cust-address" placeholder="Delivery Address" required>
+                    <input type="text" id="target-whatsapp" placeholder="Customer WhatsApp No. (e.g. 919876543210)"
+                        required>
+
+                    <h3 style="margin-top: 0.5rem;">Payment Settings</h3>
+                    <input type="text" id="store-upi" placeholder="Your Store UPI ID (to receive payment)"
+                        value="t.muhammed.9@superyes" required>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <button class="checkout-btn" id="checkout-btn">
+                        <i class="ri-whatsapp-line"></i> Checkout via WhatsApp
+                    </button>
+                    <button class="checkout-btn" id="download-pdf-btn" style="background: #8E8BCF;">
+                        <i class="ri-file-download-line"></i> Download PDF Bill
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- jsPDF & AutoTable for PDF Generation & QRious for QR Code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
